@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth bg-[#0D0D0D] text-[#F4F0E8]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romeo & Juliet — Modern Black Tie Wedding</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blacktie: {
+              bg: '#0D0D0D',
+              surface: '#171717',
+              text: '#F4F0E8',
+              muted: '#9A9A9A',
+              gold: '#C8A96B',
+              border: 'rgba(255, 255, 255, 0.10)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* CSS Motion & Transitions */
+    .fade-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .img-zoom {
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-zoom:hover {
+      transform: scale(1.04);
+    }
+    /* Hide scrollbar for clean guestbook horizontal scroll if needed */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-blacktie-bg text-blacktie-text font-sans antialiased selection:bg-blacktie-gold selection:text-blacktie-bg min-h-screen overflow-x-hidden">
+
+  <!-- ==================== FLOATING MUSIC CONTROL ==================== -->
+  <div id="music-control" class="fixed bottom-6 right-6 z-40 hidden">
+    <button id="music-btn" aria-label="Toggle Background Music" onclick="toggleMusic()" class="w-11 h-11 rounded-full bg-blacktie-surface/90 text-blacktie-gold border border-blacktie-gold/40 shadow-2xl flex items-center justify-center text-xs tracking-widest backdrop-blur-md transition hover:border-blacktie-gold active:scale-95">
+      <span id="music-icon">♪</span>
+    </button>
+  </div>
+  <audio id="bg-audio" loop preload="none" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3"></audio>
+
+  <!-- ==================== 1. CINEMATIC COVER ==================== -->
+  <section id="cover" class="fixed inset-0 z-50 flex flex-col justify-between p-8 bg-blacktie-bg transition-opacity duration-1000 ease-in-out">
+    <!-- Cinematic Dark B&W Background -->
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200')] bg-cover bg-center grayscale opacity-25"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-blacktie-bg/80 via-blacktie-bg/40 to-blacktie-bg"></div>
+
+    <div class="relative z-10 text-center pt-8">
+      <p class="text-[10px] tracking-[0.4em] uppercase text-blacktie-muted font-medium">The Wedding Of</p>
+      <div class="w-8 h-[1px] bg-blacktie-gold/60 mx-auto mt-3"></div>
+    </div>
+
+    <div class="relative z-10 text-center space-y-4 my-auto">
+      <h1 class="font-serif text-5xl sm:text-7xl font-light tracking-wide leading-tight">
+        ROMEO <br />
+        <span class="font-serif italic font-normal text-blacktie-gold text-4xl sm:text-6xl">&amp;</span> <br />
+        JULIET
+      </h1>
+      <p class="text-xs tracking-[0.3em] uppercase text-blacktie-muted pt-2 font-light">25 . 10 . 2026</p>
+    </div>
+
+    <div class="relative z-10 w-full max-w-xs mx-auto pb-4">
+      <button onclick="openInvitation()" class="w-full py-4 border border-blacktie-gold/80 bg-blacktie-surface/50 text-blacktie-text text-[11px] font-semibold tracking-[0.25em] uppercase backdrop-blur-sm transition hover:bg-blacktie-gold hover:text-blacktie-bg active:scale-98">
+        Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="main-content" class="max-w-md mx-auto min-h-screen px-6 py-12 space-y-28 overflow-hidden">
+
+    <!-- ==================== 2. HERO / EDITORIAL COUPLE ==================== -->
+    <section class="fade-reveal space-y-8 pt-6">
+      <div class="relative">
+        <div class="w-full h-[480px] overflow-hidden border border-blacktie-border bg-blacktie-surface">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800" alt="Romeo & Juliet" class="w-full h-full object-cover grayscale opacity-90 img-zoom" />
+        </div>
+        <div class="absolute -bottom-6 left-4 bg-blacktie-bg/90 backdrop-blur-md border border-blacktie-border p-4 shadow-2xl max-w-[220px]">
+          <p class="text-[9px] uppercase tracking-[0.25em] text-blacktie-gold">Black Tie Event</p>
+          <p class="font-serif text-base text-blacktie-text mt-0.5">25 October 2026</p>
+        </div>
+      </div>
+
+      <div class="text-center space-y-4 pt-6">
+        <h2 class="font-serif text-4xl font-light tracking-wider uppercase text-blacktie-text">
+          ROMEO <span class="text-blacktie-gold font-normal italic lowercase">&amp;</span> JULIET
+        </h2>
+        <div class="w-12 h-[1px] bg-blacktie-gold/40 mx-auto"></div>
+        <p class="font-serif italic text-base text-blacktie-muted max-w-xs mx-auto leading-relaxed">
+          "Two hearts, one journey, and a lifetime to share."
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTRODUCTION ==================== -->
+    <section class="fade-reveal text-center space-y-6 py-8 border-y border-blacktie-border">
+      <p class="text-[10px] tracking-[0.35em] uppercase text-blacktie-gold font-medium">Invitation</p>
+      <p class="font-serif text-xl sm:text-2xl text-blacktie-text leading-relaxed px-2 font-light">
+        "With gratitude and joy, we invite you to celebrate the beginning of our forever."
+      </p>
+      <p class="text-xs text-blacktie-muted font-light leading-relaxed max-w-xs mx-auto">
+        Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada hari bahagia kami.
+      </p>
+    </section>
+
+    <!-- ==================== 4. MODERN EDITORIAL LOVE STORY ==================== -->
+    <section class="fade-reveal space-y-8">
+      <div class="flex items-center justify-between border-b border-blacktie-border pb-3">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">Our Story</span>
+        <span class="font-serif text-xs italic text-blacktie-muted">Timeline</span>
+      </div>
+
+      <div class="space-y-10">
+        <!-- Story Item 1 -->
+        <div class="space-y-2 border-l border-blacktie-gold/40 pl-6 relative">
+          <div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-blacktie-gold"></div>
+          <span class="font-serif text-3xl font-light text-blacktie-gold">2020</span>
+          <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-blacktie-text">THE BEGINNING</h3>
+          <p class="text-xs text-blacktie-muted font-light leading-relaxed">
+            Pertama kali saling mengenal dalam sebuah kolaborasi eksibisi di Jakarta. Sederhana, namun berkesan.
+          </p>
+        </div>
+
+        <!-- Story Item 2 -->
+        <div class="space-y-2 border-l border-blacktie-gold/40 pl-6 relative">
+          <div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-blacktie-gold"></div>
+          <span class="font-serif text-3xl font-light text-blacktie-gold">2023</span>
+          <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-blacktie-text">THE PROMISE</h3>
+          <p class="text-xs text-blacktie-muted font-light leading-relaxed">
+            Mengikat komitmen bersama keluarga besar untuk melangkah ke jenjang yang lebih serius.
+          </p>
+        </div>
+
+        <!-- Story Item 3 -->
+        <div class="space-y-2 border-l border-blacktie-gold/40 pl-6 relative">
+          <div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-blacktie-gold"></div>
+          <span class="font-serif text-3xl font-light text-blacktie-gold">2026</span>
+          <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-blacktie-text">FOREVER</h3>
+          <p class="text-xs text-blacktie-muted font-light leading-relaxed">
+            Mengikrarkan janji suci pernikahan untuk saling mendampingi dalam ikatan yang abadi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COUNTDOWN ==================== -->
+    <section class="fade-reveal text-center space-y-6 bg-blacktie-surface/60 border border-blacktie-border p-8 backdrop-blur-sm">
+      <p class="text-[10px] tracking-[0.35em] uppercase text-blacktie-gold font-medium">Countdown To Celebration</p>
+      
+      <div class="grid grid-cols-4 gap-2 text-center">
+        <div>
+          <span id="cd-days" class="font-serif text-3xl sm:text-4xl font-light text-blacktie-text">00</span>
+          <span class="block text-[8px] tracking-[0.25em] uppercase text-blacktie-muted mt-2">DAYS</span>
+        </div>
+        <div class="border-l border-blacktie-border">
+          <span id="cd-hours" class="font-serif text-3xl sm:text-4xl font-light text-blacktie-text">00</span>
+          <span class="block text-[8px] tracking-[0.25em] uppercase text-blacktie-muted mt-2">HOURS</span>
+        </div>
+        <div class="border-l border-blacktie-border">
+          <span id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-light text-blacktie-text">00</span>
+          <span class="block text-[8px] tracking-[0.25em] uppercase text-blacktie-muted mt-2">MINUTES</span>
+        </div>
+        <div class="border-l border-blacktie-border">
+          <span id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-light text-blacktie-text">00</span>
+          <span class="block text-[8px] tracking-[0.25em] uppercase text-blacktie-muted mt-2">SECONDS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. WEDDING EVENTS ==================== -->
+    <section class="fade-reveal space-y-8">
+      <div class="flex items-center justify-between border-b border-blacktie-border pb-3">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">Schedule</span>
+        <span class="font-serif text-xs italic text-blacktie-muted">Wedding Events</span>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Event 01 -->
+        <div class="bg-blacktie-surface border border-blacktie-border p-6 relative overflow-hidden group">
+          <span class="font-serif text-5xl font-light text-blacktie-border absolute top-2 right-4 pointer-events-none select-none">01</span>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-blacktie-gold font-semibold">AKAD NIKAH</p>
+          <h3 class="font-serif text-2xl text-blacktie-text mt-2">Minggu, 25 Oktober 2026</h3>
+          <p class="text-xs text-blacktie-muted mt-1 font-light">08.00 WIB — Selesai</p>
+          <div class="mt-4 pt-4 border-t border-blacktie-border/50 text-[11px] text-blacktie-muted font-light">
+            Acara Khidmat &amp; Family Gathering
+          </div>
+        </div>
+
+        <!-- Event 02 -->
+        <div class="bg-blacktie-surface border border-blacktie-border p-6 relative overflow-hidden group">
+          <span class="font-serif text-5xl font-light text-blacktie-border absolute top-2 right-4 pointer-events-none select-none">02</span>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-blacktie-gold font-semibold">RESEPSI PERNIKAHAN</p>
+          <h3 class="font-serif text-2xl text-blacktie-text mt-2">Minggu, 25 Oktober 2026</h3>
+          <p class="text-xs text-blacktie-muted mt-1 font-light">11.00 WIB — Selesai</p>
+          <div class="mt-4 pt-4 border-t border-blacktie-border/50 text-[11px] text-blacktie-muted font-light">
+            Dress Code: Modern Black Tie / Evening Wear
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CINEMATIC GALLERY ==================== -->
+    <section class="fade-reveal space-y-6">
+      <div class="flex items-center justify-between border-b border-blacktie-border pb-3">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">Portraits</span>
+        <span class="font-serif text-xs italic text-blacktie-muted">Gallery</span>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Large Portrait -->
+        <div class="w-full h-[380px] overflow-hidden border border-blacktie-border">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000" alt="Gallery Photo 1" class="w-full h-full object-cover grayscale opacity-90 img-zoom" />
+        </div>
+
+        <!-- Asymmetric Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="w-full h-[220px] overflow-hidden border border-blacktie-border">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600" alt="Gallery Photo 2" class="w-full h-full object-cover grayscale opacity-90 img-zoom" />
+          </div>
+          <div class="w-full h-[220px] overflow-hidden border border-blacktie-border mt-6">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=600" alt="Gallery Photo 3" class="w-full h-full object-cover grayscale opacity-90 img-zoom" />
+          </div>
+        </div>
+
+        <!-- Full Landscape -->
+        <div class="w-full h-[200px] overflow-hidden border border-blacktie-border">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1000" alt="Gallery Photo 4" class="w-full h-full object-cover grayscale opacity-90 img-zoom" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. VENUE ==================== -->
+    <section class="fade-reveal text-center space-y-6">
+      <div class="space-y-2">
+        <p class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">The Venue</p>
+        <h3 class="font-serif text-3xl font-light text-blacktie-text">THE GLASS HOUSE BALLROOM</h3>
+        <p class="text-xs text-blacktie-muted font-light leading-relaxed max-w-xs mx-auto">
+          Jl. Siliwangi No. 123, Bogor, Jawa Barat
+        </p>
+      </div>
+
+      <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-block w-full py-4 border border-blacktie-gold text-blacktie-text text-[11px] font-semibold tracking-[0.25em] uppercase transition hover:bg-blacktie-gold hover:text-blacktie-bg active:scale-98">
+        View Location
+      </a>
+    </section>
+
+    <!-- ==================== 9. WEDDING GIFT ==================== -->
+    <section class="fade-reveal space-y-6">
+      <div class="bg-blacktie-surface border border-blacktie-border p-8 text-center space-y-5">
+        <p class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold font-medium">Wedding Gift</p>
+        <p class="font-serif italic text-sm text-blacktie-muted max-w-xs mx-auto leading-relaxed">
+          "Your presence is the greatest gift. For those who wish to send a token of love..."
+        </p>
+
+        <div class="bg-blacktie-bg border border-blacktie-border p-5 space-y-2 text-center">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-blacktie-gold font-semibold">BANK BCA</p>
+          <p id="account-number" class="font-serif text-2xl font-light text-blacktie-text tracking-wider">1234 5678 90</p>
+          <p class="text-[11px] text-blacktie-muted font-light">a.n. Romeo / Juliet</p>
+          <button onclick="copyToClipboard()" class="mt-3 w-full py-2.5 border border-blacktie-border text-blacktie-text text-[10px] font-semibold tracking-[0.2em] uppercase hover:border-blacktie-gold hover:text-blacktie-gold transition">
+            SALIN NOMOR REKENING
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. RSVP ==================== -->
+    <section class="fade-reveal space-y-6">
+      <div class="bg-blacktie-surface border border-blacktie-border p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">Attendance</p>
+          <h3 class="font-serif text-3xl font-light text-blacktie-text">RSVP</h3>
+        </div>
+
+        <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-5 text-left">
+          <div>
+            <label for="input-name" class="block text-[10px] uppercase tracking-[0.2em] text-blacktie-muted mb-2">Nama Lengkap</label>
+            <input type="text" id="input-name" required placeholder="Tulis nama Anda" class="w-full bg-blacktie-bg border border-blacktie-border p-3 text-xs text-blacktie-text placeholder-blacktie-muted/40 focus:outline-none focus:border-blacktie-gold" />
+          </div>
+
+          <div>
+            <label for="input-status" class="block text-[10px] uppercase tracking-[0.2em] text-blacktie-muted mb-2">Konfirmasi Kehadiran</label>
+            <select id="input-status" required class="w-full bg-blacktie-bg border border-blacktie-border p-3 text-xs text-blacktie-text focus:outline-none focus:border-blacktie-gold">
+              <option value="Hadir">Berkenan Hadir</option>
+              <option value="Tidak Hadir">Maaf, Tidak Dapat Hadir</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-count" class="block text-[10px] uppercase tracking-[0.2em] text-blacktie-muted mb-2">Jumlah Tamu</label>
+            <select id="input-count" class="w-full bg-blacktie-bg border border-blacktie-border p-3 text-xs text-blacktie-text focus:outline-none focus:border-blacktie-gold">
+              <option value="1 Orang">1 Orang</option>
+              <option value="2 Orang">2 Orang</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-message" class="block text-[10px] uppercase tracking-[0.2em] text-blacktie-muted mb-2">Ucapan &amp; Doa</label>
+            <textarea id="input-message" rows="3" required placeholder="Tuliskan ucapan dan doa..." class="w-full bg-blacktie-bg border border-blacktie-border p-3 text-xs text-blacktie-text placeholder-blacktie-muted/40 focus:outline-none focus:border-blacktie-gold"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 border border-blacktie-gold bg-blacktie-gold text-blacktie-bg text-[11px] font-semibold tracking-[0.25em] uppercase transition hover:bg-transparent hover:text-blacktie-gold active:scale-98">
+            KIRIM KONFIRMASI
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 11. GUEST WISHES ==================== -->
+    <section class="fade-reveal space-y-6">
+      <div class="flex items-center justify-between border-b border-blacktie-border pb-3">
+        <span class="text-[10px] tracking-[0.3em] uppercase text-blacktie-gold">Guestbook</span>
+        <span class="font-serif text-xs italic text-blacktie-muted">Wishes</span>
+      </div>
+
+      <div id="wishes-list" class="space-y-4 max-h-72 overflow-y-auto pr-1 no-scrollbar">
+        <!-- Sample Wish 1 -->
+        <div class="bg-blacktie-surface border border-blacktie-border p-5 space-y-2">
+          <div class="flex justify-between items-center border-b border-blacktie-border/40 pb-2">
+            <span class="font-serif text-base text-blacktie-text">Aditya Pratama</span>
+            <span class="text-[9px] tracking-widest text-blacktie-gold uppercase">Hadir</span>
+          </div>
+          <p class="text-xs text-blacktie-muted font-light leading-relaxed">
+            "Congratulations on your beautiful new chapter. Wish you two a lifetime of love and happiness."
+          </p>
+        </div>
+
+        <!-- Sample Wish 2 -->
+        <div class="bg-blacktie-surface border border-blacktie-border p-5 space-y-2">
+          <div class="flex justify-between items-center border-b border-blacktie-border/40 pb-2">
+            <span class="font-serif text-base text-blacktie-text">Elena Rostova</span>
+            <span class="text-[9px] tracking-widest text-blacktie-gold uppercase">Hadir</span>
+          </div>
+          <p class="text-xs text-blacktie-muted font-light leading-relaxed">
+            "Selamat Romeo & Juliet! Acara luar biasa, bahagia selalu untuk kalian berdua."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12 & 13. CLOSING ==================== -->
+    <section class="fade-reveal text-center space-y-8 pt-8">
+      <div class="w-10 h-[1px] bg-blacktie-gold/60 mx-auto"></div>
+
+      <div class="space-y-3">
+        <p class="font-serif italic text-lg sm:text-xl text-blacktie-muted font-light max-w-xs mx-auto leading-relaxed">
+          "Thank you for witnessing the beginning of our forever."
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light tracking-wider text-blacktie-text pt-2">
+          ROMEO <span class="text-blacktie-gold font-normal italic lowercase">&amp;</span> JULIET
+        </h2>
+        <p class="text-[10px] tracking-[0.35em] text-blacktie-muted uppercase pt-1">25 . 10 . 2026</p>
+      </div>
+
+      <div class="pt-16 border-t border-blacktie-border">
+        <p class="text-[9px] tracking-[0.3em] text-blacktie-muted/50 uppercase">PREMIUM #2 — MODERN BLACK TIE</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    // 1. Cover Unlock & Audio Trigger
+    function openInvitation() {
+      const cover = document.getElementById('cover');
+      const musicControl = document.getElementById('music-control');
+      const audio = document.getElementById('bg-audio');
+
+      cover.classList.add('opacity-0', 'pointer-events-none');
+      musicControl.classList.remove('hidden');
+
+      // Attempt Music Autoplay safely on User Gesture
+      audio.play().then(() => {
+        document.getElementById('music-icon').innerText = '♪';
+      }).catch((err) => {
+        console.log("Autoplay blocked or audio unavailable:", err);
+        document.getElementById('music-icon').innerText = '×';
+      });
+
+      setTimeout(() => cover.remove(), 1000);
+    }
+
+    // 2. Audio Toggle Functionality
+    let isPlaying = true;
+    function toggleMusic() {
+      const audio = document.getElementById('bg-audio');
+      const icon = document.getElementById('music-icon');
+      
+      if (isPlaying) {
+        audio.pause();
+        icon.innerText = '×';
+      } else {
+        audio.play().then(() => {
+          icon.innerText = '♪';
+        }).catch(e => console.log(e));
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // 3. Lightweight Intersection Observer Animation
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-reveal').forEach(el => observer.observe(el));
+
+    // 4. Countdown Timer Logic (Target: Oct 25, 2026)
+    const targetDate = new Date('October 25, 2026 08:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 5. Secure Clipboard Copy Functionality
+    function copyToClipboard() {
+      const accountText = "1234567890";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(accountText).then(() => {
+          alert('Nomor rekening berhasil disalin!');
+        }).catch(() => {
+          fallbackCopy(accountText);
+        });
+      } else {
+        fallbackCopy(accountText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        alert('Nomor rekening berhasil disalin!');
+      } catch (err) {
+        alert('Gagal menyalin nomor rekening.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // 6. XSS-Safe Dynamic Guestbook Handler
+    function handleRSVP(e) {
+      e.preventDefault();
+      
+      const nameVal = document.getElementById('input-name').value.trim();
+      const statusVal = document.getElementById('input-status').value;
+      const messageVal = document.getElementById('input-message').value.trim();
+
+      if (!nameVal || !messageVal) return;
+
+      const wishesContainer = document.getElementById('wishes-list');
+
+      // Construct Elements Safely (No innerHTML for User Input)
+      const card = document.createElement('div');
+      card.className = "bg-blacktie-surface border border-blacktie-border p-5 space-y-2 fade-reveal visible";
+
+      const headerDiv = document.createElement('div');
+      headerDiv.className = "flex justify-between items-center border-b border-blacktie-border/40 pb-2";
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = "font-serif text-base text-blacktie-text";
+      nameSpan.textContent = nameVal;
+
+      const statusSpan = document.createElement('span');
+      statusSpan.className = "text-[9px] tracking-widest text-blacktie-gold uppercase";
+      statusSpan.textContent = statusVal;
+
+      headerDiv.appendChild(nameSpan);
+      headerDiv.appendChild(statusSpan);
+
+      const msgParagraph = document.createElement('p');
+      msgParagraph.className = "text-xs text-blacktie-muted font-light leading-relaxed";
+      msgParagraph.textContent = `"${messageVal}"`;
+
+      card.appendChild(headerDiv);
+      card.appendChild(msgParagraph);
+
+      wishesContainer.prepend(card);
+
+      // Reset form
+      document.getElementById('rsvp-form').reset();
+      alert('Terima kasih, konfirmasi kehadiran Anda telah terkirim!');
+    }
+  </script>
+</body>
+</html>
